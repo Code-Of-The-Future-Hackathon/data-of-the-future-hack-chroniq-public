@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  backend-tests:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["pytest", "-q"]
+    working_dir: /app
+    env_file:
+      - ../.env.test
+    environment:
+      TIME_CAPSULE_EMAIL_API_URL: ${TIME_CAPSULE_EMAIL_API_URL:-https://example.com/timecapsule}
+      TIME_CAPSULE_EMAIL_API_KEY: ${TIME_CAPSULE_EMAIL_API_KEY:-placeholder-key}
+    volumes:
+      - ..:/app
